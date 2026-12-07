@@ -9,8 +9,7 @@
     "preview": "astro preview"
   },
   "dependencies": {
-    "astro": "^6.4.8",
-    "three": "0.170.0"
+    "astro": "^6.4.8"
   },
   "devDependencies": {
     "wrangler": "^4.165.0"

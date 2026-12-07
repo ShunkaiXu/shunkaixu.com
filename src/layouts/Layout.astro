@@ -7,12 +7,12 @@ interface Props {
 const { title, page } = Astro.props;
 // a short description for search results and link previews (Home passes its own)
 const DESC = {
-  home: 'Shunkai Xu plays the cello, builds iPhone apps and programs robots.',
-  projects: 'Kept, Tempo, the drawing robot arm and smaller projects by Shunkai Xu.',
+  home: 'Shunkai Xu plays the cello and builds iPhone apps and robots.',
+  projects: 'Kept, Tempo and smaller projects by Shunkai Xu.',
   music: 'Shunkai Xu on the cello: what he is working on, summer programmes, performances and competitions.',
   posts: 'Notes by Shunkai Xu on building things and on practice.',
   interests: 'What Shunkai Xu follows: computational economics, Formula 1, football and algorithms.',
-  about: 'Shunkai Xu, a high school student in Shanghai who plays the cello, builds iPhone apps and writes robot code.',
+  about: 'Shunkai Xu, a high school student in Shanghai who plays the cello, builds iPhone apps and robots.',
 };
 const description = Astro.props.description || DESC[page] || DESC.home;
 const url = new URL(Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '/'), Astro.site).href;
