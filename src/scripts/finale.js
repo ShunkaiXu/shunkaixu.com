@@ -1,7 +1,7 @@
 /* Fig. 4: the closing piece, after Le Corbusier's Modulor (1948).
    When it comes into view, a golden rectangle draws itself square by square (each labelled with its red-series
    measure in mm), the golden spiral sweeps through it, and the red and blue series grow as two rulers.
-   Then the name and a quote settle in beside it. Plain SVG, drawn from the numbers. */
+   Then the name settles in beside it. Plain SVG, drawn from the numbers. */
 import { Sound, CHORDS, reduce, $, clamp } from './site.js';
 
 const host = $('#finale'), art = $('#modulor');
@@ -61,7 +61,7 @@ function build() {
   });
 
   /* ---------- scroll drives the drawing ---------- */
-  const name = $('#mod-name'), quote = $('#finale-quote');
+  const name = $('#mod-name');
   const setDash = (p, k) => p.setAttribute('stroke-dashoffset', 1 - k);
   const rise = (node, k, d = 18) => { if (!node) return; node.style.opacity = k; node.style.transform = `translateY(${(1 - k) * d}px)`; };
   let shown = reduce ? 1 : 0, sang = reduce;
@@ -71,7 +71,7 @@ function build() {
     setDash(sp, smooth(.26, .6, p));
     dims.setAttribute('opacity', smooth(.3, .42, p));
     rulers.forEach((R, i) => { const k = smooth(.05 + i * .06, .5 + i * .06, p), h = R.top * k + 2; R.cr.setAttribute('y', BASE - h); R.cr.setAttribute('height', h + 4); });
-    rise(name, smooth(.56, .7, p)); rise(quote, smooth(.68, .84, p), 14);
+    rise(name, smooth(.56, .7, p));
     if (!sang && p > .62) { sang = true; Sound.chord(CHORDS[1].notes, .2, .06); }   // Elgar's E minor as the name arrives
     if (p < .5) sang = reduce;
   }

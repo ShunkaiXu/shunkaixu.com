@@ -79,10 +79,6 @@ import Layout from '../layouts/Layout.astro';
 .mod-art .ro{fill:var(--paper);stroke:var(--ink);stroke-width:1}
 .mod-end{grid-column:9/13}
 .mod-name{font-size:clamp(52px,6.4vw,104px);font-weight:400;letter-spacing:-.03em;line-height:.95;margin:0;opacity:0;will-change:opacity,transform}
-.fquote{margin:var(--s5) 0 0;opacity:0;will-change:opacity,transform}
-.fquote p{font-family:var(--display);font-style:italic;font-size:clamp(26px,2.6vw,40px);font-weight:400;letter-spacing:-.01em;line-height:1.12;margin:0}
-.fquote p span{display:block;color:var(--muted)}
-.fquote cite{display:block;margin-top:var(--s3);font-style:normal;font-size:13.5px;color:var(--muted);letter-spacing:.04em}
 @media (max-width:860px){.mod-fig,.mod-end{grid-column:1/-1}.mod-end{margin-top:var(--s5)}}
 @media (max-width:640px){.finale{padding-block:var(--s6)}}
 
@@ -150,7 +146,7 @@ import Layout from '../layouts/Layout.astro';
 
   <div class="wrap"><div class="rule" data-chord="1"></div></div>
 
-  <section class="finale" id="finale" aria-label="Closing: Le Corbusier's Modulor draws itself, then the name Shunkai Xu and a quote">
+  <section class="finale" id="finale" aria-label="Closing: Le Corbusier's Modulor draws itself, then the name Shunkai Xu">
     <div class="stage">
       <div class="wrap mod">
         <figure class="mod-fig">
@@ -159,7 +155,6 @@ import Layout from '../layouts/Layout.astro';
         </figure>
         <div class="mod-end">
           <h2 class="mod-name" id="mod-name">Shunkai Xu</h2>
-          <blockquote class="fquote" id="finale-quote"><p>It always seems impossible <span>until it’s done.</span></p><cite class="mono">— Nelson Mandela</cite></blockquote>
         </div>
       </div>
     </div>
