@@ -1,0 +1,141 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+<Layout title="Practice room · Shunkai Xu" page="practice" description="A practice timer for the cello by Shunkai Xu: time each section of a piece, and climb a tempo ladder to the target speed.">
+<style is:inline slot="head">
+.pr{--osoft:color-mix(in srgb,var(--orange) 15%,transparent)}
+.pr .head p{grid-column:1/9;color:var(--ink-2);font-size:19px;line-height:1.45;margin-top:var(--s4)}
+.pr-cap{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.pr-piece{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;padding-top:var(--s5);border-top:1px solid var(--ink)}
+.pr-piece h2{margin:6px 0 0;font-size:clamp(30px,4vw,48px);letter-spacing:-.025em;line-height:1}
+.pr-piece .by{font-family:var(--serif);font-style:italic;font-size:19px;color:var(--ink-2);margin-top:6px}
+.pr-stat{text-align:right}
+.pr-stat b{display:block;font-family:var(--mono);font-weight:500;font-size:22px;font-variant-numeric:tabular-nums;margin-top:4px}
+
+.pr-map{margin-top:var(--s5)}
+.pr-mh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px;gap:12px}
+.pr-strip{display:flex;gap:4px;height:132px;align-items:stretch}
+.pr-seg{-webkit-appearance:none;appearance:none;font:inherit;color:inherit;cursor:pointer;position:relative;min-width:92px;border:1px solid var(--rule);border-radius:6px;background:var(--sheet);overflow:hidden;text-align:left;padding:10px;display:flex;flex-direction:column;justify-content:space-between;transition:border-color .25s,transform .25s var(--ease)}
+.pr-seg:hover{border-color:var(--ink-2)}
+.pr-seg:active{transform:scale(.985)}
+.pr-seg .fill{position:absolute;left:0;right:0;bottom:0;background:var(--osoft);transition:height .6s var(--ease)}
+.pr-seg .fill::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--orange);opacity:.85}
+.pr-seg .lab,.pr-seg .meta{position:relative}
+.pr-seg .lab{font-weight:600;font-size:14px;letter-spacing:-.01em;line-height:1.2}
+.pr-seg .meta{font-family:var(--mono);font-size:11.5px;line-height:1.45;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.pr-seg .meta b{display:block;font-weight:500;color:var(--ink-2)}
+.pr-seg.on{border-color:var(--orange);box-shadow:0 0 0 1px var(--orange)}
+.pr-seg.on.run .fill{animation:pr-breathe 2.4s ease-in-out infinite}
+@keyframes pr-breathe{50%{opacity:.6}}
+.pr-seg.cold{border-style:dashed;border-color:var(--muted);background:transparent}
+.pr-seg.cold.on{border-style:solid}
+.pr-legend{display:flex;gap:18px;margin-top:10px;flex-wrap:wrap}
+.pr-legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+
+.pr-panel{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(20px,4vw,48px);margin-top:var(--s6);padding-top:var(--s5);border-top:1px solid var(--rule)}
+.pr-now{font-size:16px;color:var(--ink-2);margin-top:6px;min-height:22px}
+.pr-now b{color:var(--ink)}
+.pr-time{font-family:var(--mono);font-size:clamp(68px,11vw,132px);letter-spacing:-.05em;line-height:1;font-variant-numeric:tabular-nums;margin-top:14px}
+.pr-time.idle{color:var(--muted)}
+.pr-row{display:flex;gap:10px;margin-top:24px;flex-wrap:wrap}
+.pr-btn{-webkit-appearance:none;appearance:none;cursor:pointer;height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--ink);background:transparent;color:var(--ink);font-family:var(--sans);font-size:15px;font-weight:500;display:inline-flex;align-items:center;gap:10px;transition:background-color .2s,color .2s}
+.pr-btn.primary{background:var(--ink);color:var(--paper)}
+.pr-btn:disabled{opacity:.35;cursor:default}
+.pr-btn:not(.primary):not(:disabled):hover{background:var(--sheet)}
+.kbd{font-family:var(--mono);font-size:11px;border:1px solid currentColor;border-radius:4px;padding:1px 5px;opacity:.55}
+
+.pr-ladder{border:1px solid var(--ink);border-radius:10px;background:var(--sheet);padding:20px}
+.pr-ladder .top{display:flex;justify-content:space-between;align-items:baseline}
+.pr-bpm{display:flex;align-items:baseline;gap:10px;margin-top:12px}
+.pr-bpm b{font-family:var(--mono);font-weight:500;font-size:56px;letter-spacing:-.04em;font-variant-numeric:tabular-nums;line-height:1}
+.pr-bpm span{color:var(--muted);font-family:var(--mono);font-size:14px}
+.pr-rungs{display:flex;gap:3px;margin-top:16px;height:8px}
+.pr-rungs i{flex:1;border-radius:2px;background:var(--rule);transition:background-color .3s}
+.pr-rungs i.done{background:var(--ink)}
+.pr-rungs i.cur{background:var(--orange)}
+.pr-beat{display:flex;gap:8px;margin-top:18px}
+.pr-beat i{width:12px;height:12px;border-radius:50%;border:1px solid var(--ink-2);transition:background-color .06s}
+.pr-beat i.hit{background:var(--orange);border-color:var(--orange)}
+.pr-ladder .pr-row{margin-top:18px}
+.pr-ladder .pr-btn{height:38px;padding:0 14px;font-size:14px}
+.pr-note{font-family:var(--serif);font-style:italic;color:var(--muted);font-size:16px;margin:14px 0 0;min-height:21px}
+.pr-empty{color:var(--muted);font-family:var(--serif);font-style:italic;font-size:17px;line-height:1.5;margin:0}
+
+.pr-today{margin-top:var(--s6);padding-top:var(--s4);border-top:1px solid var(--rule)}
+.pr-day{position:relative;height:28px;margin-top:12px;border-radius:5px;background:var(--sheet);border:1px solid var(--rule);overflow:hidden}
+.pr-day i{position:absolute;top:0;bottom:0;background:var(--orange);min-width:2px;opacity:.85}
+.pr-hours{display:flex;justify-content:space-between;margin-top:6px}
+.pr-hours span{font-family:var(--mono);font-size:11px;color:var(--muted)}
+.pr-foot{margin-top:var(--s6);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.pr-foot button{-webkit-appearance:none;appearance:none;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+
+@media (max-width:760px){
+  .pr .head p{grid-column:1/-1}
+  .pr-panel{grid-template-columns:1fr}
+  .pr-strip{height:112px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity;-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent);padding-right:40px}
+  .pr-strip::-webkit-scrollbar{display:none}
+  .pr-seg{scroll-snap-align:start}
+  .pr-stat{text-align:left}
+  .pr-btn{flex:1;justify-content:center}
+}
+@media (hover:none),(max-width:760px){.kbd{display:none}}
+@media (prefers-reduced-motion:reduce){.pr *{animation:none!important;transition:none!important}}
+</style>
+
+<main id="main" class="wrap page pr">
+  <div class="head">
+    <h1>Practice room</h1>
+    <p>A practice timer that follows the music. Tap the section you're working on and the clock runs for it. Each section climbs a tempo ladder: three clean runs in a row and the click steps up.</p>
+  </div>
+
+  <section class="pr-piece">
+    <div>
+      <div class="pr-cap">Piece</div>
+      <h2>Cello Suite No. 1, Prelude</h2>
+      <div class="by">J. S. Bach</div>
+    </div>
+    <div class="pr-stat"><div class="pr-cap">On this piece</div><b id="pieceTotal">0:00</b></div>
+  </section>
+
+  <section class="pr-map" aria-label="Practice map">
+    <div class="pr-mh"><span class="pr-cap">Practice map · tap a section</span><span class="pr-cap" id="hint"></span></div>
+    <div class="pr-strip" id="strip"></div>
+    <div class="pr-legend">
+      <span class="pr-cap"><i style="background:var(--orange)"></i>Time spent</span>
+      <span class="pr-cap"><i style="border:1px dashed var(--muted)"></i>Not touched yet</span>
+    </div>
+  </section>
+
+  <section class="pr-panel">
+    <div>
+      <div class="pr-cap">This section, today</div>
+      <div class="pr-now" id="now">Pick a section above to start.</div>
+      <div class="pr-time idle" id="time">0:00</div>
+      <div class="pr-row">
+        <button class="pr-btn primary" id="go" type="button" disabled>Start <span class="kbd">space</span></button>
+        <button class="pr-btn" id="next" type="button" disabled>Next section <span class="kbd">→</span></button>
+      </div>
+    </div>
+    <div class="pr-ladder">
+      <div class="top"><span class="pr-cap">Tempo ladder</span><span class="pr-cap" id="target"></span></div>
+      <div id="ladderBody"><p class="pr-empty">Each section climbs from a slow tempo to its target. Three clean runs in a row and the click steps up.</p></div>
+    </div>
+  </section>
+
+  <section class="pr-today">
+    <div class="pr-mh"><span class="pr-cap">Today</span><span class="pr-cap" id="todayTotal">0:00</span></div>
+    <div class="pr-day" id="day"></div>
+    <div class="pr-hours"><span>0:00</span><span>4:00</span><span>8:00</span><span>12:00</span><span>16:00</span><span>20:00</span><span>24:00</span></div>
+  </section>
+
+  <div class="pr-foot">
+    <span class="pr-cap">Saved in this browser. Example sections; real pieces come next.</span>
+    <button class="pr-cap" id="reset" type="button">Reset</button>
+  </div>
+</main>
+
+<script>
+import '../scripts/site.js';
+import '../scripts/practice.js';
+</script>
+</Layout>
