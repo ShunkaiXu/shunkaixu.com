@@ -73,7 +73,7 @@ import Layout from '../layouts/Layout.astro';
 .now .bar i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--orange)}
 .credit{margin-top:var(--s4);font-size:13px;color:var(--muted)}
 .play .stage{grid-column:8/13}
-.cellobox{position:relative;aspect-ratio:940/1660;width:min(100%,calc(78vh * 940 / 1660),420px);margin:0 0 0 auto}
+.cellobox{position:relative;aspect-ratio:940/1660;width:min(100%,calc(62vh * 940 / 1660),330px);margin:0 auto}
 .cello-sway{position:absolute;inset:0;transform-origin:50% 92%;will-change:transform}
 .cellobox svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 
@@ -98,7 +98,7 @@ import Layout from '../layouts/Layout.astro';
 
 <main id="main">
   <section class="hero full" id="hero">
-    <img src="/media/hero-stage.jpg" width="2560" height="1440" fetchpriority="high" alt="Shunkai playing the cello on stage with a pianist, bow raised, in a hall with warm wood panelling">
+    <img src="/media/hero-stage.jpg" width="2560" height="1440" fetchpriority="high" alt="Shunkai playing Schubert's Arpeggione Sonata on stage with a pianist, bow raised">
     <div class="wrap">
       <h1>Shunkai Xu</h1>
       <p class="line">Cellist and student developer in Shanghai. I build iPhone apps, robot code, and tools for practising.</p>
@@ -107,14 +107,14 @@ import Layout from '../layouts/Layout.astro';
         <a class="btn" href="#listen">Hear me play</a>
       </div>
     </div>
-    <p class="cap cap-text">On stage.</p>
+    <p class="cap cap-text">Schubert, Arpeggione Sonata. On stage, 2026.</p>
   </section>
 
   <section class="wrap blk" id="work">
     <div class="blk-h"><h2>Projects</h2><a class="mono" href="/projects">All projects →</a></div>
     <div class="cards">
       <article class="card">
-        <a class="shot" href="/practice" tabindex="-1" aria-hidden="true"><img src="/media/card-practice.jpg" width="1400" height="875" loading="lazy" alt=""></a>
+        <a class="shot" href="/practice" tabindex="-1" aria-hidden="true"><img src="/media/card-practice.jpg" width="1400" height="832" loading="lazy" alt=""></a>
         <div class="body">
           <div class="nm"><h3>Practice room</h3><span class="tag mono">Web</span></div>
           <p class="one">A practice timer for the cello that follows the music.</p>
@@ -164,7 +164,7 @@ import Layout from '../layouts/Layout.astro';
   <section class="wrap blk last">
     <div class="blk-h"><h2>Right now</h2><a class="mono" href="/about">About →</a></div>
     <div class="cols nowcols">
-    <figure class="nowpic"><img src="/media/stage-2.jpg" width="1200" height="800" loading="lazy" alt="Shunkai playing the cello with a pianist, on stage"><figcaption class="cap-text">On stage.</figcaption></figure>
+    <figure class="nowpic"><img src="/media/stage-2.jpg" width="1200" height="800" loading="lazy" alt="Shunkai playing Elgar's Cello Concerto on stage with a pianist"><figcaption class="cap-text">Elgar, Cello Concerto in E minor, Op. 85. On stage, 2026.</figcaption></figure>
     <dl class="nowlist">
       <div><dt class="mono">Practising</dt><dd>Schubert, Arpeggione Sonata</dd></div>
       <div><dt class="mono">Building</dt><dd>Kept, a journal app</dd></div>
