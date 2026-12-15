@@ -5,7 +5,8 @@ import ProjectCards from '../components/ProjectCards.astro';
 <Layout title="Shunkai Xu" page="home" description="Shunkai Xu plays the cello, builds iPhone apps and programs robots.">
 <style is:inline slot="head">
 /* hero: one full-width photo, the name over it (reference: zigao.wang) */
-.hero.full{position:relative;padding:0;margin:0;height:min(86svh,860px);min-height:520px;overflow:hidden;background:#1a120c;color:#fff}
+.hero.full{position:relative;padding:0;margin:0;height:calc(100svh - var(--top-h,57px));min-height:520px;overflow:hidden;background:#1a120c;color:#fff}
+.hero.full picture{display:contents}
 .hero.full img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:52% 55%;display:block}
 .hero.full::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(20,12,6,0) 40%,rgba(20,12,6,.55) 72%,rgba(20,12,6,.82));pointer-events:none}
 .hero.full .wrap{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:var(--s6)}
@@ -19,7 +20,7 @@ import ProjectCards from '../components/ProjectCards.astro';
 .hero.full .cap{position:absolute;z-index:1;right:var(--pad);bottom:var(--s6);margin:0;color:rgba(255,255,255,.7)}
 @media (max-width:860px){
   .hero.full{height:auto;min-height:0}
-  .hero.full img{position:relative;height:auto;aspect-ratio:4/5;object-position:54% 70%}
+  .hero.full img{position:relative;height:auto;aspect-ratio:4/5;object-position:50% 50%}
   .hero.full::after{display:none}
   .hero.full .wrap{margin-top:-96px;padding-top:72px;padding-bottom:var(--s5);background:linear-gradient(to bottom,rgba(26,18,12,0),#1a120c 80px)}
   .hero.full .cap{display:none}
@@ -78,7 +79,7 @@ import ProjectCards from '../components/ProjectCards.astro';
 
 <main id="main">
   <section class="hero full" id="hero">
-    <img src="/media/hero-stage.jpg" width="2560" height="1440" fetchpriority="high" alt="Shunkai playing Schubert's Arpeggione Sonata on stage with a pianist, bow raised">
+    <picture><source media="(max-width:860px)" srcset="/media/hero-phone.jpg" width="832" height="1040"><img src="/media/hero-stage.jpg" width="2560" height="1440" fetchpriority="high" alt="Shunkai playing Schubert's Arpeggione Sonata on stage with a pianist, bow raised"></picture>
     <div class="wrap">
       <h1>Shunkai Xu</h1>
       <p class="line">Cellist and student developer in Shanghai. I build iPhone apps, robot code, and tools for practising.</p>
@@ -89,6 +90,7 @@ import ProjectCards from '../components/ProjectCards.astro';
     </div>
     <p class="cap cap-text">Schubert, Arpeggione Sonata. On stage, 2026.</p>
   </section>
+  <script is:inline>(()=>{const t=document.querySelector('.top'),h=document.getElementById('hero');if(!t||!h)return;const f=()=>h.style.setProperty('--top-h',t.offsetHeight+'px');f();addEventListener('resize',f)})()</script>
 
   <section class="wrap blk" id="work">
     <div class="blk-h"><h2>Projects</h2><a class="mono" href="/projects">All projects →</a></div>
