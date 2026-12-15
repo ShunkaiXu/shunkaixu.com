@@ -41,3 +41,7 @@ You are working with Shunkai Xu, a high school student. He is new to the termina
   - scores from the Mutopia Project;
   - UR5e model from ros-industrial, BSD-3.
 - **Placeholders:** don't invent content. The post titles, the "Right now" board text and the Kept/Tempo screenshots are still placeholders; ask him rather than making things up.
+
+## Design
+
+Before changing how any page looks, read `DESIGN.md` and follow it.

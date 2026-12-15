@@ -142,7 +142,7 @@ function render(full) {
     const s = sec(b.dataset.id);
     b.classList.toggle('on', s.id === S.active); b.classList.toggle('run', s.id === S.active && running);
     b.classList.toggle('cold', s.secs < 1);
-    b.querySelector('.fill').style.height = `${Math.round((s.secs / max) * 100)}%`;
+    const f = s.secs / max; b.querySelector('.fill').style.height = f > 0 ? `calc(48px + (100% - 48px) * ${f.toFixed(3)})` : '0'; // never cuts through the bars/time text
     b.querySelector('.lab').textContent = s.label;
     b.querySelector('.meta').innerHTML = `bars ${s.bars}<b>${fmt(s.secs)}</b>`;
   });
