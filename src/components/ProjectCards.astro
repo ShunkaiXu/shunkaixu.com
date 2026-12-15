@@ -1,0 +1,64 @@
+---
+/* The project cards, shared by Home and Projects. Big cards get a screenshot; small ones are text only. */
+---
+    <div class="cards">
+      <article class="card">
+        <a class="shot" href="/practice" tabindex="-1" aria-hidden="true"><img class="lt" src="/media/card-practice.jpg" width="1400" height="832" loading="lazy" alt=""><img class="dk" src="/media/card-practice-dark.jpg" width="1400" height="832" loading="lazy" alt=""></a>
+        <div class="body">
+          <div class="nm"><h3>Practice room</h3><span class="tag mono">Web</span></div>
+          <p class="one">A practice timer for the cello that follows the music.</p>
+          <p class="more">Tap the section you're on and the clock runs for it. Each section climbs a tempo ladder: three clean runs in a row and the click steps up.</p>
+          <div class="links mono"><a href="/practice">Try it →</a></div>
+        </div>
+      </article>
+      <article class="card">
+        <a class="shot" href="https://github.com/ShunkaiXu/eyereach" tabindex="-1" aria-hidden="true"><img src="/media/card-eyereach.jpg" width="1400" height="775" loading="lazy" alt=""></a>
+        <div class="body">
+          <div class="nm"><h3>EyeReach</h3><span class="tag mono">Raspberry Pi</span><span class="tag win mono">1st place</span></div>
+          <p class="one">A camera that points at objects for people with late-stage ALS.</p>
+          <p class="more">Pick an object with a small lip movement and raised eyebrows; the camera turns to it and the request is spoken aloud. Fine-tuned YOLO and CLIP. Built in one day with Zigao Wang at the HKU AI Workshop.</p>
+          <div class="links mono"><a href="https://youtu.be/SHpLcrWE-9Y">Demo video</a><a href="https://github.com/ShunkaiXu/eyereach">Source</a></div>
+        </div>
+      </article>
+    </div>
+    <div class="cards small">
+      <article class="card"><div class="body">
+        <div class="nm"><h3>Kept</h3><span class="tag mono">iPhone · In progress</span></div>
+        <p class="one">A privacy-first journal. SwiftUI, widgets, Apple Watch.</p>
+      </div></article>
+      <article class="card"><div class="body">
+        <div class="nm"><h3>Card-counting trainer</h3><span class="tag mono">Web · In progress</span></div>
+        <p class="one">Practise blackjack counts against the clock.</p>
+      </div></article>
+      <article class="card"><div class="body">
+        <div class="nm"><h3>Hold'em simulator</h3><span class="tag mono">In progress</span></div>
+        <p class="one">Plays out thousands of poker hands to estimate equity.</p>
+      </div></article>
+    </div>
+
+<style is:global>
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.card{display:flex;flex-direction:column;border:1px solid var(--rule);background:var(--sheet);border-radius:6px;overflow:hidden}
+.card .shot{display:block;aspect-ratio:16/10;background:var(--surface);overflow:hidden;border-bottom:1px solid var(--rule)}
+.card .shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 0;transition:transform .6s var(--ease)}
+.card:hover .shot img{transform:scale(1.015)}
+.card .body{display:flex;flex-direction:column;gap:6px;padding:var(--s4) var(--s4) var(--s4);flex:1}
+.card .nm{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.card h3{font-size:28px;letter-spacing:-.02em}
+.card .tag{color:var(--muted)}
+.card .tag.win{color:var(--orange)}
+.card .one{font-size:19px;line-height:1.4;color:var(--ink)}
+.card .more{font-size:16.5px;line-height:1.45;color:var(--muted)}
+.card .links{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:auto;padding-top:var(--s3)}
+.card .links a{color:var(--ink-2);text-decoration:none}
+.card .links a:hover{color:var(--orange)}
+.cards.small{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:24px}
+.cards.small h3{font-size:23px}
+.cards.small .one{font-size:17px}
+
+.card .shot .dk{display:none}
+[data-site-theme="dark"] .card .shot .lt{display:none}
+[data-site-theme="dark"] .card .shot .dk{display:block}
+@media (max-width:860px){.cards,.cards.small{grid-template-columns:1fr}}
+@media (max-width:640px){.card .body{padding:var(--s3) var(--s3) var(--s4)}}
+</style>

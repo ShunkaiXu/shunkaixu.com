@@ -131,7 +131,13 @@ main p a:hover{text-decoration-color:var(--orange)}
   <div class="wrap">
     <figure class="sky" id="sky">
       <figcaption class="sky-cap"><span class="cap-text">Lujiazui, Shanghai, seen from the Bund.</span><span class="mono"><time id="sh-time">Shanghai</time></span></figcaption>
-      <svg viewBox="0 0 1200 230" preserveAspectRatio="xMidYMax meet" role="img" aria-label="A line drawing of the Shanghai skyline: the Oriental Pearl Tower, Jin Mao Tower, World Financial Center and Shanghai Tower above the Huangpu river">
+      <svg viewBox="0 0 1200 256" preserveAspectRatio="xMidYMax meet" role="img" aria-label="A line drawing of Lujiazui across the blue Huangpu river: the Oriental Pearl Tower, Jin Mao Tower, World Financial Center and Shanghai Tower, with boats on the water and the sun or moon where it is in Shanghai right now">
+        <g class="sk-o" id="sky-orb" hidden>
+          <circle class="sun" r="11" pathLength="1" />
+          <path class="moon" d="M0 -10A10 10 0 1 0 0 10A7.5 10 0 1 1 0 -10Z" pathLength="1" />
+        </g>
+        <defs><linearGradient id="sk-river" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="st1" /><stop offset="1" class="st2" /></linearGradient></defs>
+        <path class="sk-w" d={SKY.water} pathLength="1" />
         <g class="sk-b">{SKY.blocks.map((d, i) => <path d={d} pathLength="1" style={`--i:${i % 23}`} />)}</g>
         <g class="sk-l">
           <path d={SKY.tower} pathLength="1" style="--i:0" /><path class="thin" d={SKY.towerTwist} pathLength="1" style="--i:2" />
@@ -140,14 +146,19 @@ main p a:hover{text-decoration-color:var(--orange)}
           {SKY.pearl.map((d, i) => <path d={d} pathLength="1" style={`--i:${i + 3}`} />)}
           {SKY.spheres.map(([x, y, r], i) => <circle class="orb" cx={x} cy={y} r={r} pathLength="1" style={`--i:${i + 4}`} />)}
         </g>
+        <g class="sk-li">{SKY.lights.map(([x, y], i) => <circle cx={x} cy={y} r="2" pathLength="1" style={`--i:${i}`} />)}</g>
         <path class="sk-g" d="M0 200H1200" pathLength="1" />
-        <g class="sk-r">{SKY.river.map((d, i) => <path d={d} pathLength="1" style={`--i:${i}`} />)}</g>
+        <g class="sk-f">{SKY.reflect.map((d, i) => <path d={d} pathLength="1" style={`--i:${i}`} />)}</g>
+        <g class="sk-r">{SKY.ripples.map((d, i) => <path d={d} pathLength="1" style={`--i:${i % 9}`} />)}</g>
+        <g class="sk-boat ferry"><g>{SKY.ferry.map(d => <path d={d} pathLength="1" />)}</g></g>
+        <g class="sk-boat barge"><g>{SKY.barge.map(d => <path d={d} pathLength="1" />)}</g></g>
+        <path class="sk-rail" d={SKY.rail} pathLength="1" />
       </svg>
     </figure>
     <div class="fb">
       <div class="fb-id">
         <span class="fb-sig">Shunkai Xu</span>
-        <span class="mono fb-meta">Shanghai · 2026</span>
+        <span class="mono fb-meta">© 2026 Shunkai Xu · Shanghai · <a href="https://github.com/ShunkaiXu/shunkaixu.com/blob/main/LICENSE">Code under MIT</a></span>
       </div>
       <nav class="fb-links mono" aria-label="Elsewhere">
         <a href="mailto:shunkai_xu@163.com">Email</a>
@@ -173,21 +184,37 @@ main p a:hover{text-decoration-color:var(--orange)}
 .sk-l .thin{stroke-width:1;fill:none}
 .sk-l .orb{stroke:var(--ink);stroke-width:1.5;fill:var(--paper)}
 .sk-g{stroke:var(--ink);stroke-width:1}
-.sk-r path{stroke:color-mix(in srgb,var(--ink) 25%,transparent);stroke-width:1}
+.sky .sk-w{stroke:none;fill:url(#sk-river)}
+#sk-river .st1{stop-color:color-mix(in srgb,var(--blue) 22%,var(--paper))}
+#sk-river .st2{stop-color:color-mix(in srgb,var(--blue) 8%,var(--paper))}
+.sk-r path{stroke:color-mix(in srgb,var(--blue) 70%,transparent);stroke-width:1.1}
+.sk-f path{stroke:color-mix(in srgb,var(--blue) 40%,transparent);stroke-width:1.6}
+.sk-l .orb{fill:color-mix(in srgb,var(--orange) 22%,var(--paper))}
+.sk-li circle{fill:var(--orange);stroke:none}
+.sk-boat path{stroke:var(--ink);stroke-width:1.1;fill:var(--paper)}
+.sk-boat.ferry>g{transform:translate(-80px,231px)}
+.sk-boat.barge>g{transform:translate(1280px,243px)}
+.sk-rail{stroke:color-mix(in srgb,var(--ink) 40%,transparent);stroke-width:1}
+.sk-o .sun{stroke:var(--orange);stroke-width:1.3;fill:color-mix(in srgb,var(--orange) 14%,var(--paper))}
+.sk-o .moon{stroke:var(--ink);stroke-width:1.1;fill:var(--paper)}
+.sk-o[hidden],.sk-o .moon,.sk-o.night .sun{display:none}
+.sk-o.night .moon{display:inline}
 @media (prefers-reduced-motion:no-preference){
-  .sky.arm path,.sky.arm circle{stroke-dasharray:1 1;stroke-dashoffset:1;fill-opacity:0}
-  .sky.arm.in path,.sky.arm.in circle{stroke-dashoffset:0;fill-opacity:1;transition:stroke-dashoffset 1.4s cubic-bezier(.6,.05,.3,1) calc(var(--i,0) * 60ms),fill-opacity .6s ease calc(var(--i,0) * 60ms + 900ms)}
-  .sky.arm.in .sk-g{transition-duration:1.1s;transition-delay:0s}
-  .sky.arm.in .sk-b path{transition-delay:calc(200ms + var(--i,0) * 25ms),calc(800ms + var(--i,0) * 25ms)}
-  .sky.arm.in .sk-l path,.sky.arm.in .sk-l circle{transition-duration:1.8s,.6s;transition-delay:calc(500ms + var(--i,0) * 140ms),calc(1700ms + var(--i,0) * 140ms)}
-  .sky.arm.in .sk-r path{transition-delay:calc(900ms + var(--i,0) * 150ms)}
+  .sk-boat.ferry>g{animation:sk-east 150s linear infinite}
+  .sk-boat.barge>g{animation:sk-west 230s linear -90s infinite}
+  .sk-li circle{animation:sk-blink 2.6s steps(1) calc(var(--i) * -.7s) infinite}
 }
+@keyframes sk-east{from{transform:translate(-80px,231px)}to{transform:translate(1260px,231px)}}
+@keyframes sk-west{from{transform:translate(1280px,243px)}to{transform:translate(-100px,243px)}}
+@keyframes sk-blink{0%,70%{opacity:1}71%,100%{opacity:.15}}
 .foot .wrap{display:block}
 .fb{display:flex;justify-content:space-between;align-items:flex-end;gap:var(--s4);flex-wrap:wrap}
 .fb-id{display:grid;gap:6px}
 .fb-sig{font-family:"Caveat Brush","Marker Felt",cursive;font-size:38px;line-height:1;color:var(--ink);display:inline-flex;align-items:flex-end}
 .fb-sig i{display:inline-block;width:7px;height:7px;background:var(--orange);margin:0 0 9px 6px}
 .fb-meta,.fb-links{font-size:14px}
+.fb-meta a{color:inherit;text-decoration:none;border-bottom:1px solid var(--rule)}
+.fb-meta a:hover{color:var(--ink)}
 .fb-links{display:flex;gap:var(--s4);flex-wrap:wrap}
 .fb-links a{text-decoration:none;color:var(--ink-2)}
 .fb-links a:hover{color:var(--ink)}
