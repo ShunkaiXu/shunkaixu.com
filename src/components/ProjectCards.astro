@@ -3,44 +3,35 @@
 ---
     <div class="cards">
       <article class="card">
-        <a class="shot" href="/practice" tabindex="-1" aria-hidden="true"><img class="lt" src="/media/card-practice.jpg" width="1400" height="832" loading="lazy" alt=""><img class="dk" src="/media/card-practice-dark.jpg" width="1400" height="832" loading="lazy" alt=""></a>
+        <a class="shot" href="/eyereach" tabindex="-1" aria-hidden="true"><img src="/media/card-eyereach.jpg" width="1400" height="775" loading="lazy" alt=""></a>
         <div class="body">
-          <div class="nm"><h3>Practice room</h3><span class="tag mono">Web</span></div>
-          <p class="one">A practice timer for the cello that follows the music.</p>
-          <p class="more">Tap the section you're on and the clock runs for it. Each section climbs a tempo ladder: three clean runs in a row and the click steps up.</p>
-          <div class="links mono"><a href="/practice">Try it →</a></div>
+          <div class="nm"><h3>EyeReach</h3><span class="tag mono">Raspberry Pi</span><span class="tag win mono">1st place</span></div>
+          <p class="one">A camera that lets someone point without using their hands.</p>
+          <p class="more">Move your lips to browse objects and raise your eyebrows to choose one. Zigao Wang and I built this prototype in a day at the HKU AI Workshop.</p>
+          <div class="links mono"><a href="/eyereach">How it works →</a><a href="https://youtu.be/SHpLcrWE-9Y">Demo ↗</a></div>
         </div>
       </article>
       <article class="card">
-        <a class="shot" href="https://github.com/ShunkaiXu/eyereach" tabindex="-1" aria-hidden="true"><img src="/media/card-eyereach.jpg" width="1400" height="775" loading="lazy" alt=""></a>
+        <a class="shot" href="/practice" tabindex="-1" aria-hidden="true"><img class="lt" src="/media/card-practice.jpg" width="1400" height="832" loading="lazy" alt=""><img class="dk" src="/media/card-practice-dark.jpg" width="1400" height="832" loading="lazy" alt=""></a>
         <div class="body">
-          <div class="nm"><h3>EyeReach</h3><span class="tag mono">Raspberry Pi</span><span class="tag win mono">1st place</span></div>
-          <p class="one">A camera that points at objects for people with late-stage ALS.</p>
-          <p class="more">Pick an object with a small lip movement and raised eyebrows; the camera turns to it and the request is spoken aloud. Fine-tuned YOLO and CLIP. Built in one day with Zigao Wang at the HKU AI Workshop.</p>
-          <div class="links mono"><a href="https://youtu.be/SHpLcrWE-9Y">Demo video</a><a href="https://github.com/ShunkaiXu/eyereach">Source</a></div>
+          <div class="nm"><h3>Practice Room</h3><span class="tag mono">Web</span></div>
+          <p class="one">A cello practice timer that tracks each passage separately.</p>
+          <p class="more">Pick a passage from Bach’s first suite and start the timer. Mark three clean runs in a row to raise the metronome speed.</p>
+          <div class="links mono"><a href="/practice">Try it →</a></div>
         </div>
       </article>
     </div>
-    <div class="cards small">
-      <article class="card"><div class="body">
-        <div class="nm"><h3>Kept</h3><span class="tag mono">iPhone · In progress</span></div>
-        <p class="one">A privacy-first journal. SwiftUI, widgets, Apple Watch.</p>
-      </div></article>
-      <article class="card"><div class="body">
-        <div class="nm"><h3>Card-counting trainer</h3><span class="tag mono">Web · In progress</span></div>
-        <p class="one">Practise blackjack counts against the clock.</p>
-      </div></article>
-      <article class="card"><div class="body">
-        <div class="nm"><h3>Hold'em simulator</h3><span class="tag mono">In progress</span></div>
-        <p class="one">Plays out thousands of poker hands to estimate equity.</p>
-      </div></article>
-    </div>
+    <a href="/robotics" class="robot-row">
+      <div><span class="mono">FTC 32235 · Java</span><h3>PomeloTech</h3></div>
+      <p>Where should our robot start its turn if it stops six inches short? Move the slider to redraw the route.</p>
+      <span class="mono">Try the model →</span>
+    </a>
 
 <style is:global>
-.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s5)}
 .card{display:flex;flex-direction:column;border:1px solid var(--rule);background:var(--sheet);border-radius:6px;overflow:hidden}
 .card .shot{display:block;aspect-ratio:16/10;background:var(--surface);overflow:hidden;border-bottom:1px solid var(--rule)}
-.card .shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 0;transition:transform .6s var(--ease)}
+.card .shot img{display:block;width:100%;height:100%;object-fit:contain;object-position:center;transition:transform .6s var(--ease)}
 .card:hover .shot img{transform:scale(1.015)}
 .card .body{display:flex;flex-direction:column;gap:6px;padding:var(--s4) var(--s4) var(--s4);flex:1}
 .card .nm{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
@@ -52,13 +43,16 @@
 .card .links{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:auto;padding-top:var(--s3)}
 .card .links a{color:var(--ink-2);text-decoration:none}
 .card .links a:hover{color:var(--orange)}
-.cards.small{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:24px}
-.cards.small h3{font-size:23px}
-.cards.small .one{font-size:17px}
-
+.robot-row{display:grid;grid-template-columns:1fr 2fr auto;align-items:center;gap:var(--s5);margin-top:var(--s5);padding:var(--s4) 0;border-block:1px solid var(--rule);text-decoration:none}
+.robot-row h3{font-size:28px;margin-top:var(--s2)}
+.robot-row div span,.robot-row p{color:var(--ink-2)}
+.robot-row p{max-width:31em}
+.robot-row:hover>span{color:var(--orange)}
+@media (max-width:760px){.robot-row{grid-template-columns:1fr;gap:var(--s3)}}
+@media (prefers-reduced-motion:reduce){.card .shot img{transition:none}.card:hover .shot img{transform:none}}
 .card .shot .dk{display:none}
 [data-site-theme="dark"] .card .shot .lt{display:none}
 [data-site-theme="dark"] .card .shot .dk{display:block}
-@media (max-width:860px){.cards,.cards.small{grid-template-columns:1fr}}
+@media (max-width:860px){.cards{grid-template-columns:1fr}}
 @media (max-width:640px){.card .body{padding:var(--s3) var(--s3) var(--s4)}}
 </style>
