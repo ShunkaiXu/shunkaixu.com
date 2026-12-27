@@ -6,6 +6,8 @@ import Layout from '../layouts/Layout.astro';
 .bio{grid-column:1/8;font-size:clamp(19px,1.7vw,24px);line-height:1.42}
 .bio p + p{margin-top:var(--s4)}
 .facts{grid-column:9/13;display:grid;grid-template-columns:auto 1fr;gap:12px 22px;border-top:1px solid var(--ink);padding-top:var(--s4);align-self:start}
+.facts .portrait{grid-column:1/-1;width:100%;max-width:none}
+.facts img{width:100%;height:auto;aspect-ratio:5/4;object-fit:cover;object-position:50% 32%;display:block;margin-bottom:var(--s2)}
 .facts dt{color:var(--muted);font-family:var(--mono);font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;padding-top:.35em}
 .facts dd{margin:0}
 .contact{margin-top:var(--s7)}
@@ -17,16 +19,18 @@ import Layout from '../layouts/Layout.astro';
   <div class="head">
     <h1>About</h1>
   </div>
-  <div class="cols">
+  <div class="cols" style="margin-top:var(--s4)">
     <div class="bio">
-      <p>I'm Shunkai, a high school student in Shanghai. I play the cello, build iPhone apps in Swift, and lead programming for my school’s FIRST Tech Challenge team, 32235 PomeloTech.</p>
+      <p>I’m Shunkai, a high school student and cellist in Shanghai. I’ve played the cello for six years. Before that, I spent eight years at the piano.</p>
+      <p>Thirty minutes of practice could mean a whole piece or just four bars. I built <a href="/practice">Practice Room</a> to see which bars took that time and how fast I could play them cleanly.</p>
+      <p>I also write software that moves things in the real world. On <a href="/robotics">PomeloTech</a> it’s a robot driving back to shoot. On <a href="/eyereach">EyeReach</a> it’s a camera turning towards a pair of glasses.</p>
     </div>
     <dl class="facts">
-      <dt>Based in</dt><dd>Shanghai</dd>
+      <dt class="vh">Performance</dt><dd class="portrait"><img src="/media/elgar-portrait.jpg" width="1080" height="1350" alt="Shunkai on stage playing the cello" /><span class="cap-text">Elgar, Cello Concerto in E minor, 2026.</span></dd>
       <dt>School</dt><dd>YK Pao School</dd>
       <dt>Studying</dt><dd>IGCSE now (Computer Science as an elective), IB next</dd>
       <dt>Next</dt><dd>Maths and Physics HL, maybe Biology HL</dd>
-      <dt>Plays</dt><dd>Cello, six years. Piano for eight years before I stopped.</dd>
+
       <dt>Builds</dt><dd>iPhone apps, robot code</dd>
       <dt>Robotics</dt><dd>Programming lead, FIRST Tech Challenge team 32235 PomeloTech</dd>
     </dl>

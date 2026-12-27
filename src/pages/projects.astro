@@ -3,17 +3,46 @@ import Layout from '../layouts/Layout.astro';
 import ProjectCards from '../components/ProjectCards.astro';
 ---
 <Layout title="Projects · Shunkai Xu" page="projects">
-<style is:inline slot="head">.pc-wrap{margin-top:var(--s5);padding-bottom:var(--half)}</style>
 <main id="main" class="wrap page">
-  <div class="head">
-    <h1>Projects</h1>
-    <p>A practice room for the cello, a camera that won a workshop, an iPhone journal, and a few smaller things.</p>
-  </div>
-  <div class="pc-wrap"><ProjectCards /></div>
-
+  <div class="head"><h1>Projects</h1></div>
+  <section>
+    <h2>Featured</h2>
+    <ProjectCards />
+  </section>
+  <section>
+    <h2>In development</h2>
+    <div class="entry">
+      <h3>Kept</h3>
+      <p>A private journal for iPhone. I’m building it in SwiftUI so a quick note from a widget or Apple Watch can become a longer entry later.</p>
+      <span class="mono">iOS · watchOS</span>
+    </div>
+  </section>
+  <details id="experiments">
+    <summary>Experiments <span class="mono">Two in progress</span></summary>
+    <div class="entry"><h3>Card-counting trainer</h3><p>A timed exercise for keeping a running count as cards appear.</p><span class="mono">Web</span></div>
+    <div class="entry"><h3>Hold’em simulator</h3><p>A Monte Carlo simulation that estimates a hand’s equity by dealing thousands of possible outcomes.</p><span class="mono">Probability</span></div>
+  </details>
 </main>
-
 <script>
 import '../scripts/site.js';
+const experiments = document.querySelector<HTMLDetailsElement>('#experiments')!;
+function openExperiments() {
+  if (location.hash === '#experiments') experiments.open = true;
+}
+openExperiments();
+addEventListener('hashchange', openExperiments);
 </script>
 </Layout>
+<style>
+section, details{margin-top:var(--half);scroll-margin-top:var(--s7)}
+h2,summary{font:400 clamp(30px,3vw,44px)/1.1 var(--display);letter-spacing:-.02em;padding-bottom:var(--s3);border-bottom:1px solid var(--ink)}
+h2{margin-bottom:var(--s4)}
+summary{cursor:pointer}
+summary span{float:right;padding-top:var(--s3)}
+.entry{display:grid;grid-template-columns:1fr 2fr auto;gap:var(--s5);align-items:baseline;padding-block:var(--s4)}
+.entry + .entry{border-top:1px solid var(--rule)}
+h3{font-size:25px}
+p,span{color:var(--ink-2)}
+p{max-width:32em}
+@media(max-width:760px){.entry{grid-template-columns:1fr;gap:var(--s2)}summary span{display:none}}
+</style>

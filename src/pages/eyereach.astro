@@ -1,0 +1,91 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+<Layout title="EyeReach · Shunkai Xu" page="projects" description="A one-day assistive technology prototype by Shunkai Xu and Zigao Wang. How facial gestures steer a camera and what we learned from 21 empty scenes.">
+<main class="wrap page" id="main">
+  <a class="mono back" href="/projects">← Projects</a>
+  <div class="head"><h1>EyeReach</h1></div>
+  <div class="cols lead">
+    <div class="eye-intro">
+      <p class="mono"><strong>1st place</strong> · HKU AI Workshop · Dec 2026</p>
+      <h2>How do you ask for your glasses if you can’t speak or point?</h2>
+      <p>I proposed using facial movements to select an object. In one day, Zigao Wang and I built a prototype for people with late-stage ALS. A camera turns towards the chosen object and the computer says the request aloud.</p>
+      <a class="mono" href="https://github.com/ShunkaiXu/eyereach">Source and test results ↗</a>
+    </div>
+    <figure>
+      <div class="video">
+        <a id="demo" href="https://youtu.be/SHpLcrWE-9Y"><img width="1400" height="775" src="/media/card-eyereach.jpg" alt="EyeReach showing a pair of glasses in the selection screen" /><span class="mono">▶ Watch demo · 1 min</span></a>
+      </div>
+      <figcaption>From our workshop demo in Shanghai. <a href="https://youtu.be/SHpLcrWE-9Y">Open on YouTube ↗</a></figcaption>
+    </figure>
+  </div>
+  <section>
+    <h2>From a gesture to a request</h2>
+    <ol>
+      <li><span class="mono">01 / Map</span><h3>Look around the room</h3><p>A Raspberry Pi 5 moves a camera through 36 positions. We stitch the photos into a panorama and save the direction of each object. YOLO finds everyday items and CLIP checks likely look-alikes.</p></li>
+      <li><span class="mono">02 / Browse</span><h3>Move left or right</h3><p>A separate laptop camera tracks facial landmarks with MediaPipe. A small lip movement to either side steps through the objects. The gimbal turns so the person can see what’s selected.</p></li>
+      <li><span class="mono">03 / Confirm</span><h3>Hold for 0.6 seconds</h3><p>Holding both eyebrows up confirms the choice. The laptop speaks the request. The camera stays pointed at the object so someone who walks in later can still see which pair of glasses was meant.</p></li>
+    </ol>
+  </section>
+  <section>
+    <h2>When the camera saw glasses on a wall</h2>
+    <div class="cols results">
+      <figure>
+        <div class="mono">Empty views with false detections</div>
+        <div class="grid" aria-hidden="true">{Array.from({length:21},(_,i)=><i class:list={{hit:i<13}} />)}</div>
+        <p>Before retraining <b>13 / 21</b></p>
+        <div class="grid" aria-hidden="true">{Array.from({length:21},()=><i />)}</div>
+        <p>After retraining <b>0 / 21</b></p>
+        <figcaption>Each square represents one empty view in this check.</figcaption>
+      </figure>
+      <div>
+        <p>Our detector found 97% of 37 objects in held-out photos. The catch was that we took those photos in the same session as the training set. In a new scan it confidently found glasses on walls.</p>
+        <p>We added 21 empty views to the training data and ran the check again. The false alarms disappeared on those views. The next test is a room the model has never seen, with different lighting and objects.</p>
+        <p>This was a workshop prototype. The camera tests tell us about detection. We still need to learn whether people can comfortably use the gestures and correct an unintended selection.</p>
+      </div>
+    </div>
+  </section>
+  <a class="mono" href="/robotics">Next project · PomeloTech →</a>
+</main>
+<script>
+import '../scripts/site.js';
+const demo = document.querySelector<HTMLAnchorElement>('#demo')!;
+demo.addEventListener('click', e => {
+  if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+  e.preventDefault();
+  const player = document.createElement('iframe');
+  player.title = 'EyeReach workshop demonstration';
+  player.src = 'https://www.youtube-nocookie.com/embed/SHpLcrWE-9Y';
+  player.allowFullscreen = true;
+  player.referrerPolicy = 'strict-origin-when-cross-origin';
+  demo.replaceWith(player);
+  player.focus();
+});
+</script>
+</Layout>
+<style>
+.back{display:inline-block;margin-bottom:var(--s5)}
+.lead{margin-top:var(--s5);align-items:start}
+.eye-intro{grid-column:1/6}
+.eye-intro strong{color:var(--ink);border-bottom:2px solid var(--orange)}
+.eye-intro h2{margin-block:var(--s4)}
+.eye-intro p:not(.mono),.results p{margin-bottom:var(--s4)}
+.lead figure,.results>div{grid-column:6/-1}
+.video{position:relative;aspect-ratio:16/9;background:#101112;overflow:hidden;border-radius:6px}
+.video img,.video :global(iframe){display:block;width:100%;height:100%;border:0;object-fit:contain}
+.video span{position:absolute;left:var(--s3);bottom:var(--s3);background:#fff;color:#121212;padding:var(--s3) var(--s4);border-radius:3px}
+.video a:hover span{background:var(--orange)}
+figcaption{font-size:16px;color:var(--ink-2);margin-top:var(--s2);font-style:italic}
+section{margin-block:var(--sec)}
+h2{font-size:clamp(30px,3.1vw,46px);line-height:1.1}
+section h2{border-bottom:1px solid var(--ink);padding-bottom:var(--s3);margin-bottom:var(--s5)}
+ol{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s6);padding:0}
+h3{font-size:26px;margin:var(--s3) 0}
+li p,.results>div{max-width:34em;color:var(--ink-2)}
+.results figure{grid-column:1/6;align-self:start;border:1px solid var(--rule);border-radius:6px;padding:var(--s4);background:var(--sheet)}
+.grid{display:grid;grid-template-columns:repeat(21,minmax(0,1fr));gap:3px;margin:var(--s4) 0 var(--s2)}
+i{aspect-ratio:1;background:var(--rule)}
+i.hit{background:var(--blue)}
+b{float:right}
+@media(max-width:860px){.cols,ol{display:flex;flex-direction:column;gap:var(--s5)}figure{width:100%}section{margin-block:var(--s6)}}
+</style>

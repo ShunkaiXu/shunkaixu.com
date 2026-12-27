@@ -26,6 +26,22 @@ import ProjectCards from '../components/ProjectCards.astro';
   .hero.full .cap{display:none}
 }
 
+/* Reserve space for the bottom navigation, even on short phones. */
+@media (max-width:760px){
+  .hero.full{display:grid;grid-template-rows:minmax(0,1fr) auto;height:calc(100svh - var(--top-h,51px) - var(--tabbar) - var(--tabgap)*2 - var(--safe-b));min-height:420px}
+  .hero.full img{height:100%;min-width:0;min-height:0;aspect-ratio:auto;object-position:50% 34%}
+  .hero.full .wrap{height:auto;width:100%;margin-top:-68px;padding-block:52px var(--s4);background:linear-gradient(transparent,#1a120c 60px)}
+  .hero.full .line{font-size:clamp(16px,4.6vw,19px);line-height:1.32;margin-top:var(--s2)}
+  .hero.full .acts{margin-top:var(--s3);gap:var(--s2)}
+  .hero.full .btn{font-size:clamp(10px,3vw,12px);padding:0 var(--s3);justify-content:center;min-height:44px}
+  .play .cellobox{width:min(42vw,calc(36svh * 940 / 1660))}
+  .play .pieces button .t small{font-size:14px}
+}
+@media (max-width:760px) and (max-height:710px){
+  .hero.full h1{font-size:44px}
+  .hero.full .line{font-size:16px}
+  .hero.full .wrap{padding-bottom:var(--s3)}
+}
 /* section headings */
 .blk{padding-top:var(--sec)}
 .blk-h{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s3);padding-bottom:var(--s3);margin-bottom:var(--s5);border-bottom:1px solid var(--ink)}
@@ -82,9 +98,9 @@ import ProjectCards from '../components/ProjectCards.astro';
     <picture><source media="(max-width:860px)" srcset="/media/hero-phone.jpg" width="832" height="1040"><img src="/media/hero-stage.jpg" width="2560" height="1440" fetchpriority="high" alt="Shunkai playing Schubert's Arpeggione Sonata on stage with a pianist, bow raised"></picture>
     <div class="wrap">
       <h1>Shunkai Xu</h1>
-      <p class="line">Cellist and student developer in Shanghai. I build iPhone apps, robot code, and tools for practising.</p>
+      <p class="line">I’m a cellist and developer in Shanghai. I build practice tools, assistive devices and software for robots.</p>
       <div class="acts">
-        <a class="btn solid" href="/practice">Try the practice room</a>
+        <a class="btn solid" href="/practice">Try Practice Room</a>
         <a class="btn" href="#listen">Hear me play</a>
       </div>
     </div>
@@ -98,10 +114,10 @@ import ProjectCards from '../components/ProjectCards.astro';
   </section>
 
   <section class="wrap blk sect play" id="listen">
-    <div class="blk-h"><h2>Listen</h2><a class="mono" href="/music">Music →</a></div>
+    <div class="blk-h"><h2>Listen</h2><a class="mono" href="/music">Full recordings →</a></div>
     <div class="cols">
       <div class="pick">
-        <p class="side">One minute each of four pieces I've performed. The cello plays along: the bow changes direction, the left hand shifts, and only the stopped part of the string vibrates.</p>
+        <p class="side">Pick a piece to hear a minute of my performance. Watch the bow change direction and the strings vibrate.</p>
         <ol class="spec pieces" id="pieces"></ol>
         <div class="now mono" id="nowplaying" aria-live="polite"><span id="np-title">Nothing playing</span><span class="bar"><i id="np-bar"></i></span><span id="np-time">0:00</span></div>
         <p class="credit">Recordings: Shunkai Xu, one-minute excerpts (Elgar and Tchaikovsky with piano; Dvořák at Music@Menlo 2025, from the festival livestream).</p>
@@ -117,7 +133,7 @@ import ProjectCards from '../components/ProjectCards.astro';
     <dl class="nowlist">
       <div><dt class="mono">Practising</dt><dd>Schubert, Arpeggione Sonata</dd></div>
       <div><dt class="mono">Building</dt><dd>Kept, a journal app</dd></div>
-      <div><dt class="mono">Coding</dt><dd>Robot code for FTC 32235, and vibe-coding side projects</dd></div>
+      <div><dt class="mono">Coding</dt><dd><a href="/robotics">Autonomous paths for FTC 32235</a></dd></div>
       <div><dt class="mono">Studying</dt><dd>IGCSE now, IB next</dd></div>
     </dl>
     </div>

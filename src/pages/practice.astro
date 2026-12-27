@@ -45,7 +45,7 @@ import Layout from '../layouts/Layout.astro';
 .kbd{font-family:var(--mono);font-size:11px;border:1px solid currentColor;border-radius:4px;padding:1px 5px;opacity:.55}
 
 .pr-ladder{border:1px solid var(--ink);border-radius:10px;background:var(--sheet);padding:20px}
-.pr-ladder .top{display:flex;justify-content:space-between;align-items:baseline}
+.pr-ladder-head{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s2);flex-wrap:wrap}
 .pr-bpm{display:flex;align-items:baseline;gap:10px;margin-top:12px}
 .pr-bpm b{font-family:var(--mono);font-weight:500;font-size:56px;letter-spacing:-.04em;font-variant-numeric:tabular-nums;line-height:1}
 .pr-bpm span{color:var(--muted);font-family:var(--mono);font-size:14px}
@@ -71,12 +71,23 @@ import Layout from '../layouts/Layout.astro';
 
 @media (max-width:760px){
   .pr .head p{grid-column:1/-1}
-  .pr-panel{grid-template-columns:1fr}
-  .pr-strip{height:112px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity;-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent);padding-right:40px}
-  .pr-strip::-webkit-scrollbar{display:none}
-  .pr-seg{scroll-snap-align:start}
+  .pr-panel{grid-template-columns:minmax(0,1fr);margin-top:var(--s5);padding-top:var(--s4)}
+  .pr-strip{height:104px}
+  .pr-mh{flex-wrap:wrap;gap:var(--s1) var(--s3)}
+  .pr-piece{gap:var(--s3);padding-top:var(--s4)}
+  .pr-map{margin-top:var(--s4)}
   .pr-stat{text-align:left}
-  .pr-btn{flex:1;justify-content:center}
+  .pr-btn{flex:1 0 auto;justify-content:center;min-height:44px}
+}
+@media (max-width:540px){
+  /* Keep all five sections visible, including the ending. */
+  .pr-strip{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));height:auto;gap:var(--s2)}
+  .pr-seg{grid-column:span 2;min-width:0;min-height:88px;padding:var(--s2)}
+  .pr-seg:nth-child(n+4){grid-column:span 3}
+  .pr-stat{display:flex;align-items:baseline;gap:var(--s3)}
+  .pr-stat b{margin-top:0;font-size:18px}
+  .pr-legend{gap:var(--s2) var(--s3)}
+  .pr-ladder{padding:var(--s3)}
 }
 @media (hover:none),(max-width:760px){.kbd{display:none}}
 @media (prefers-reduced-motion:reduce){.pr *{animation:none!important;transition:none!important}}
@@ -85,7 +96,7 @@ import Layout from '../layouts/Layout.astro';
 <main id="main" class="wrap page pr">
   <div class="head">
     <h1>Practice room</h1>
-    <p>A practice timer that follows the music. Tap the section you're working on and the clock runs for it. Each section climbs a tempo ladder: three clean runs in a row and the click steps up.</p>
+    <p>Choose a section, then press Start to time it. Switch sections while the timer runs and the clock follows you.</p>
   </div>
 
   <section class="pr-piece">
@@ -98,7 +109,7 @@ import Layout from '../layouts/Layout.astro';
   </section>
 
   <section class="pr-map" aria-label="Practice map">
-    <div class="pr-mh"><span class="pr-cap">Practice map · tap a section</span><span class="pr-cap" id="hint"></span></div>
+    <div class="pr-mh"><span class="pr-cap">Practice map · choose a section</span><span class="pr-cap" id="hint"></span></div>
     <div class="pr-strip" id="strip"></div>
     <div class="pr-legend">
       <span class="pr-cap"><i style="background:var(--orange)"></i>Time spent</span>
@@ -109,7 +120,7 @@ import Layout from '../layouts/Layout.astro';
   <section class="pr-panel">
     <div>
       <div class="pr-cap">This section, today</div>
-      <div class="pr-now" id="now">Pick a section above to start.</div>
+      <div class="pr-now" id="now">Choose a section above, then press Start.</div>
       <div class="pr-time idle" id="time">0:00</div>
       <div class="pr-row">
         <button class="pr-btn primary" id="go" type="button" disabled>Start <span class="kbd">space</span></button>
@@ -117,8 +128,8 @@ import Layout from '../layouts/Layout.astro';
       </div>
     </div>
     <div class="pr-ladder">
-      <div class="top"><span class="pr-cap">Tempo ladder</span><span class="pr-cap" id="target"></span></div>
-      <div id="ladderBody"><p class="pr-empty">Each section climbs from a slow tempo to its target. Three clean runs in a row and the click steps up.</p></div>
+      <div class="pr-ladder-head"><span class="pr-cap">Tempo ladder</span><span class="pr-cap" id="target"></span></div>
+      <div id="ladderBody"><p class="pr-empty">Press Click for the metronome. Mark each run Clean or Missed. Three clean runs in a row raise the tempo until you reach the target.</p></div>
     </div>
   </section>
 
@@ -129,7 +140,7 @@ import Layout from '../layouts/Layout.astro';
   </section>
 
   <div class="pr-foot">
-    <span class="pr-cap">Saved in this browser. Example sections; real pieces come next.</span>
+    <span class="pr-cap">Example sections · Progress saved in this browser</span>
     <button class="pr-cap" id="reset" type="button">Reset</button>
   </div>
 </main>
