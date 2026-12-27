@@ -27,6 +27,8 @@ function load() {
 const save = () => store.setItem(KEY, JSON.stringify(S));
 const $ = id => document.getElementById(id);
 if (!$('strip')) throw 0; // not on this page
+const sectionHint = $('now').textContent;
+const ladderHint = $('ladderBody').innerHTML;
 const sec = id => S.sections.find(s => s.id === id);
 const fmt = t => { t = Math.floor(t); const h = Math.floor(t / 3600), m = Math.floor(t / 60) % 60, s = t % 60; return h ? `${h}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}` : `${m}:${String(s).padStart(2, '0')}`; };
 const STEP = 4;
@@ -56,8 +58,8 @@ function stop() {
 function pick(id) {
   if (S.active === id) { running ? stop() : start(); return; }
   const was = running; if (was) stop();
+  note = '';
   S.active = id; save();
-  requestAnimationFrame(() => document.querySelector(`.pr-seg[data-id="${id}"]`)?.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' }));
   if (was) start(); else render(true);
 }
 function next() {
@@ -110,14 +112,14 @@ function clean() {
   s.streak = (s.streak || 0) + 1;
   if (s.streak >= NEED) {
     s.streak = 0; s.bpm = Math.min(s.target, s.bpm + STEP);
-    note = s.bpm >= s.target ? `Three clean at tempo: ♩ = ${s.target}. Done for today.` : `Three clean in a row. Up to ${s.bpm}.`;
+    note = s.bpm >= s.target ? `Target reached. Try the next run at ${s.target} bpm.` : `Three clean in a row. Up to ${s.bpm}.`;
   } else note = `${s.streak} clean in a row. ${NEED - s.streak} more at ${s.bpm}.`;
   save(); render(true);
 }
 function missed() {
   const s = sec(S.active); if (!s) return;
   s.streak = 0; s.miss = (s.miss || 0) + 1;
-  if (s.miss >= 2 && s.bpm > 40) { s.miss = 0; s.bpm = Math.max(40, s.bpm - STEP); note = `Two misses. Back to ${s.bpm}; slow is how it gets fast.`; }
+  if (s.miss >= 2 && s.bpm > 40) { s.miss = 0; s.bpm = Math.max(40, s.bpm - STEP); note = `Two misses. Back to ${s.bpm} bpm.`; }
   else note = 'Streak reset. Same tempo, try again.';
   save(); render(true);
 }
@@ -127,7 +129,7 @@ function render(full) {
   const total = S.sections.reduce((a, s) => a + s.secs, 0);
   const max = Math.max(...S.sections.map(s => s.secs), 1);
   const strip = $('strip');
-  if (full || !strip.children.length) {
+  if (!strip.children.length) {
     strip.innerHTML = '';
     S.sections.forEach((s, i) => {
       const b = document.createElement('button');
@@ -140,6 +142,7 @@ function render(full) {
   }
   [...strip.children].forEach(b => {
     const s = sec(b.dataset.id);
+    if (full) b.setAttribute('aria-pressed', String(s.id === S.active));
     b.classList.toggle('on', s.id === S.active); b.classList.toggle('run', s.id === S.active && running);
     b.classList.toggle('cold', s.secs < 1);
     const f = s.secs / max; b.querySelector('.fill').style.height = f > 0 ? `calc(48px + (100% - 48px) * ${f.toFixed(3)})` : '0'; // never cuts through the bars/time text
@@ -158,12 +161,12 @@ function render(full) {
   $('go').innerHTML = `${running ? 'Pause' : 'Start'} <span class="kbd">space</span>`;
   $('time').textContent = a ? fmt(S.todaySecs[a.id] || 0) : '0:00';
   $('time').classList.toggle('idle', !running);
-  $('now').innerHTML = a ? `<b>${a.label}</b>, bars ${a.bars}` : 'Pick a section above to start.';
+  $('now').innerHTML = a ? `<b>${a.label}</b>, bars ${a.bars}` : sectionHint;
   document.title = running && a ? `${fmt(S.todaySecs[a.id] || 0)} · ${a.label}` : 'Practice room · Shunkai Xu';
 
   if (!full) return;
   $('target').textContent = a ? `Target ♩ = ${a.target}` : '';
-  if (!a) { $('ladderBody').innerHTML = '<p class="pr-empty">Each section climbs from a slow tempo to its target. Three clean runs in a row and the click steps up.</p>'; drawDay(); return; }
+  if (!a) { $('ladderBody').innerHTML = ladderHint; drawDay(); return; }
   const from = 40, steps = Math.ceil((a.target - from) / STEP);
   const at = Math.round((a.bpm - from) / STEP);
   $('ladderBody').innerHTML = `
@@ -176,7 +179,7 @@ function render(full) {
       <button class="pr-btn" type="button" id="clean">Clean <span class="kbd">↑</span></button>
       <button class="pr-btn" type="button" id="miss">Missed <span class="kbd">↓</span></button>
     </div>
-    <p class="pr-note">${note}</p>`;
+    <p class="pr-note">${note || 'Mark each run Clean or Missed. Three clean runs in a row raise the tempo up to the target.'}</p>`;
   $('metro').onclick = () => metro.on ? metro.stop() : metro.start();
   $('clean').onclick = clean; $('miss').onclick = missed;
   drawDay();
